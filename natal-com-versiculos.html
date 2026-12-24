@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#12382f">
+  <meta name="description" content="Monte uma árvore de Natal com versículos de fé, esperança e coragem.">
+  <title>Uma árvore de fé — Natal com versículos</title>
+  <link rel="stylesheet" href="natal-com-versiculos.css">
+  <script src="natal-com-versiculos.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="page-heading">
+      <p class="eyebrow">Que <em class="jesus-gold">Jesus</em> seja o centro do seu Natal</p>
+      <h1>Essa árvore é para te lembrar que <em class="jesus-gold">Jesus</em> te escolhe todos os dias</h1>
+      <p class="intro">Enfeite a árvore com palavras que aquecem o coração. Escolha um versículo e coloque-o em um dos espaços.</p>
+    </header>
+
+    <section class="experience" aria-label="Monte sua árvore de Natal com versículos">
+      <div class="verse-panel">
+        <div class="panel-heading">
+          <p class="progress-count" id="progress-count" aria-live="polite">0 de 11</p>
+        </div>
+        <p class="instructions" id="instructions">Arraste um versículo até a árvore ou toque nele e escolha um espaço vazio.</p>
+        <div class="verse-list" id="verse-list" aria-label="Versículos disponíveis"></div>
+        <button class="reset-button" id="reset-button" type="button">Começar de novo</button>
+      </div>
+
+      <div class="tree-column">
+        <div class="tree-stage" id="tree-stage" aria-label="Árvore de Natal. Escolha um espaço vazio para colocar um versículo.">
+          <img class="tree-photo" src="images/natal-arvore-foto.jpg" alt="Árvore de Natal iluminada com um gato branco sentado embaixo.">
+          <svg class="tree-topper" viewBox="0 0 100 100" role="img" aria-label="Estrela dourada brilhando no topo da árvore">
+            <path d="m50 3 12.1 28 30.4 2.5-23 19.8 7.1 29.8L50 67.7 23.4 83.1l7.1-29.8-23-19.8L38 31z" fill="#f4d477" stroke="#fff3bd" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m50 3 1.8 29.2L62.1 31 50 53 92.5 33.5 69.5 53.3l7.1 29.8L50 67.7 23.4 83.1l7.1-29.8-23-19.8L38 31z" fill="#fff1af" opacity=".7"/>
+            <path d="m50 14 3.5 28 26.8-7-23.1 14.6 15.3 20.2-21.2-12.1-1.3 25.5-1.3-25.5-21.2 12.1 15.3-20.2-23.1-14.6 26.8 7z" fill="none" stroke="#fffbe3" stroke-width="2" stroke-linejoin="round" opacity=".95"/>
+          </svg>
+          <svg class="tree-art" viewBox="0 0 480 600" aria-hidden="true">
+            <defs>
+              <linearGradient id="foliage" x1="0.12" x2="0.88" y1="0.1" y2="0.9">
+                <stop offset="0" stop-color="#567956"/>
+                <stop offset=".28" stop-color="#345b3f"/>
+                <stop offset=".68" stop-color="#234a36"/>
+                <stop offset="1" stop-color="#153628"/>
+              </linearGradient>
+              <linearGradient id="branch-light" x1=".1" x2=".9" y1=".15" y2=".75">
+                <stop offset="0" stop-color="#8ca275"/>
+                <stop offset=".42" stop-color="#4f754e"/>
+                <stop offset="1" stop-color="#254b35"/>
+              </linearGradient>
+              <linearGradient id="trunk" x1="0" x2="1">
+                <stop stop-color="#5e4530"/>
+                <stop offset=".48" stop-color="#98714b"/>
+                <stop offset="1" stop-color="#59402d"/>
+              </linearGradient>
+              <radialGradient id="glow">
+                <stop offset="0" stop-color="#f9d984" stop-opacity=".55"/>
+                <stop offset="1" stop-color="#f9d984" stop-opacity="0"/>
+              </radialGradient>
+              <pattern id="pine-needles" width="34" height="28" patternUnits="userSpaceOnUse">
+                <path d="M2 27 9 13m-7 14 1-11m3 11 11-15m-11 15 13-7m-13 7 5-13m7 13 12-14m-12 14 14-7m-14 7 6-12M20 28l5-12m-5 12 12-9m-12 9 13-4" fill="none" stroke="#aabd8c" stroke-width="1.25" stroke-linecap="round" opacity=".48"/>
+                <path d="m0 9 7 1m-5-5 6 5m16 7 7 1m-5-5 6 5" fill="none" stroke="#d1d6a7" stroke-width="1" stroke-linecap="round" opacity=".3"/>
+              </pattern>
+              <filter id="organic-edge" x="-.03" y="-.03" width="1.06" height="1.06">
+                <feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="12" result="needles"/>
+                <feDisplacementMap in="SourceGraphic" in2="needles" scale="3" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <clipPath id="foliage-clip">
+                <path d="M240 32
+                  C226 54 211 77 192 103 C209 97 225 95 240 97
+                  C216 120 187 143 154 169 C184 160 212 158 240 162
+                  C203 190 166 216 125 245 C164 234 202 231 240 235
+                  C196 265 147 294 91 324 C143 311 191 308 240 312
+                  C184 346 124 376 57 411 C120 398 181 393 240 398
+                  C174 438 105 470 28 507 C101 494 172 490 240 492
+                  C308 490 379 494 452 507 C375 470 306 438 240 398
+                  C299 393 360 398 423 411 C356 376 296 346 240 312
+                  C289 308 337 311 389 324 C333 294 284 265 240 235
+                  C278 231 316 234 355 245 C314 216 277 190 240 162
+                  C268 158 296 160 326 169 C293 143 264 120 240 97
+                  C255 95 271 97 288 103 C269 77 254 54 240 32 Z"/>
+              </clipPath>
+            </defs>
+            <circle cx="240" cy="50" r="43" fill="url(#glow)"/>
+            <path d="M222 507h36v76h-36z" fill="url(#trunk)"/>
+            <path d="M223 530h34m-34 21h34m-34 20h34" stroke="#c19466" stroke-width="2" opacity=".43"/>
+            <path d="M240 32
+              C226 54 211 77 192 103 C209 97 225 95 240 97
+              C216 120 187 143 154 169 C184 160 212 158 240 162
+              C203 190 166 216 125 245 C164 234 202 231 240 235
+              C196 265 147 294 91 324 C143 311 191 308 240 312
+              C184 346 124 376 57 411 C120 398 181 393 240 398
+              C174 438 105 470 28 507 C101 494 172 490 240 492
+              C308 490 379 494 452 507 C375 470 306 438 240 398
+              C299 393 360 398 423 411 C356 376 296 346 240 312
+              C289 308 337 311 389 324 C333 294 284 265 240 235
+              C278 231 316 234 355 245 C314 216 277 190 240 162
+              C268 158 296 160 326 169 C293 143 264 120 240 97
+              C255 95 271 97 288 103 C269 77 254 54 240 32 Z" fill="url(#foliage)" filter="url(#organic-edge)"/>
+            <path d="M240 32
+              C226 54 211 77 192 103 C209 97 225 95 240 97
+              C216 120 187 143 154 169 C184 160 212 158 240 162
+              C203 190 166 216 125 245 C164 234 202 231 240 235
+              C196 265 147 294 91 324 C143 311 191 308 240 312
+              C184 346 124 376 57 411 C120 398 181 393 240 398
+              C174 438 105 470 28 507 C101 494 172 490 240 492
+              C308 490 379 494 452 507 C375 470 306 438 240 398
+              C299 393 360 398 423 411 C356 376 296 346 240 312
+              C289 308 337 311 389 324 C333 294 284 265 240 235
+              C278 231 316 234 355 245 C314 216 277 190 240 162
+              C268 158 296 160 326 169 C293 143 264 120 240 97
+              C255 95 271 97 288 103 C269 77 254 54 240 32 Z" fill="url(#pine-needles)" opacity=".72" clip-path="url(#foliage-clip)"/>
+            <path d="M165 220c39 17 111 18 150-1m-183 67c57 19 153 19 216-2m-244 75c74 22 198 22 272-3m-302 83c89 25 231 25 324-3" fill="none" stroke="#f1d38a" stroke-opacity=".38" stroke-width="2" stroke-dasharray="1 10"/>
+            <circle cx="184" cy="233" r="4" fill="#ffdf93"/><circle cx="302" cy="231" r="4" fill="#f7b6a0"/>
+            <circle cx="147" cy="299" r="4" fill="#f7b6a0"/><circle cx="336" cy="298" r="4" fill="#ffdf93"/>
+            <circle cx="115" cy="372" r="4" fill="#ffdf93"/><circle cx="365" cy="371" r="4" fill="#f7b6a0"/>
+            <circle cx="87" cy="457" r="4" fill="#f7b6a0"/><circle cx="391" cy="456" r="4" fill="#ffdf93"/>
+            <path d="m240 5 5.8 11.8 13 .2-10.4 7.8 3.9 12.4-12.3-7.1-12.3 7.1 3.9-12.4-10.4-7.8 13-.2z" fill="#f4d68f" stroke="#ffeab2" stroke-width="2"/>
+          </svg>
+          <div class="ornament-layer" id="ornament-layer" aria-label="Espaços para os enfeites">
+            <button class="tree-spot" type="button" data-spot="0" style="--x:50%;--y:22%" aria-label="Espaço vazio 1"></button>
+            <button class="tree-spot" type="button" data-spot="1" style="--x:34%;--y:34%" aria-label="Espaço vazio 2"></button>
+            <button class="tree-spot" type="button" data-spot="2" style="--x:66%;--y:34%" aria-label="Espaço vazio 3"></button>
+            <button class="tree-spot" type="button" data-spot="3" style="--x:27%;--y:47%" aria-label="Espaço vazio 4"></button>
+            <button class="tree-spot" type="button" data-spot="4" style="--x:50%;--y:47%" aria-label="Espaço vazio 5"></button>
+            <button class="tree-spot" type="button" data-spot="5" style="--x:73%;--y:47%" aria-label="Espaço vazio 6"></button>
+            <button class="tree-spot" type="button" data-spot="6" style="--x:34%;--y:62%" aria-label="Espaço vazio 7"></button>
+            <button class="tree-spot" type="button" data-spot="7" style="--x:66%;--y:62%" aria-label="Espaço vazio 8"></button>
+            <button class="tree-spot" type="button" data-spot="8" style="--x:23%;--y:77%" aria-label="Espaço vazio 9"></button>
+            <button class="tree-spot" type="button" data-spot="9" style="--x:50%;--y:77%" aria-label="Espaço vazio 10"></button>
+            <button class="tree-spot" type="button" data-spot="10" style="--x:77%;--y:77%" aria-label="Espaço vazio 11"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-message" id="final-message" hidden aria-live="polite" tabindex="-1">
+      <span class="final-star" aria-hidden="true">✦</span>
+      <p>E que nesse Natal, Jesus possa estar ainda mais presente na sua vida, na sua casa e principalmente no seu coração! Seja forte e corajoso. Jesus venceu o mundo e você também vai!</p>
+      <span class="final-star" aria-hidden="true">✦</span>
+    </section>
+  </main>
+</body>
+</html>
